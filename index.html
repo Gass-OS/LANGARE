@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090909">
+<meta name="description" content="LANGAR — Survive the night. Find the voice. Discover the truth. A first-person survival horror experience.">
+<title>LANGAR — Survive the Night</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold:#c9a45b; --red:#a52a25; --bg:#080909;
+  --muted:#a19c91; --line:rgba(201,164,91,.2);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:#eee9df;font-family:Inter,Arial,sans-serif}
+a{color:inherit;text-decoration:none}
+button,a{-webkit-tap-highlight-color:transparent}
+.noise{position:fixed;inset:0;pointer-events:none;z-index:5;opacity:.075;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+nav{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:absolute;top:0;width:100%;z-index:10;background:#0809098c;backdrop-filter:blur(12px)}
+.brand{font-family:"Barlow Condensed";font-size:29px;font-weight:900;letter-spacing:5px;color:var(--gold)}
+.navlinks{display:flex;gap:30px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c5beb1}
+.navlinks a:hover{color:var(--gold)}
+.nav-download{border:1px solid var(--gold);padding:11px 17px;color:var(--gold);font-size:10px;letter-spacing:2px}
+.hero{min-height:790px;height:100svh;max-height:1000px;position:relative;overflow:hidden;display:flex;align-items:center;padding:120px 10% 70px;background:
+radial-gradient(ellipse at 70% 48%,#59432b55 0%,transparent 42%),
+linear-gradient(180deg,#070a0c 0%,#111719 48%,#080909 100%)}
+.port{position:absolute;inset:0;overflow:hidden;opacity:.85;
+background:
+linear-gradient(180deg,transparent 58%,#080909 100%),
+repeating-linear-gradient(90deg,transparent 0 8%,#151b1c 8.1% 8.4%,transparent 8.5% 16%),
+linear-gradient(180deg,transparent 0 54%,#12191a 54% 56%,transparent 56%)}
+.port:before{content:"";position:absolute;left:0;right:0;bottom:15%;height:34%;
+background:
+repeating-linear-gradient(90deg,#20292a 0 8%,#080d0e 8.2% 8.6%,#713e26 8.8% 16%,#151b1c 16.2% 16.8%),
+repeating-linear-gradient(0deg,transparent 0 31%,#080909 32% 34%,transparent 35% 66%,#080909 67% 69%,transparent 70%);
+filter:brightness(.7);transform:perspective(500px) rotateX(-5deg);box-shadow:0 0 80px #000}
+.port:after{content:"";position:absolute;width:60%;height:130%;top:-20%;right:3%;
+background:linear-gradient(115deg,transparent 42%,#c9a45b18 49%,#e5d7a022 52%,transparent 64%);
+transform:rotate(-8deg);animation:search 8s ease-in-out infinite alternate;filter:blur(10px)}
+@keyframes search{from{transform:translateX(-12%) rotate(-12deg);opacity:.25}to{transform:translateX(10%) rotate(5deg);opacity:.8}}
+.mist{position:absolute;inset:35% -20% 0;background:linear-gradient(0deg,#aeb8b31b,transparent 65%);filter:blur(28px);animation:mist 9s ease-in-out infinite alternate}
+@keyframes mist{to{transform:translateX(8%) translateY(-18px)}}
+.hero-content{position:relative;z-index:2;max-width:760px}
+.eyebrow{color:var(--gold);font-size:11px;letter-spacing:5px;text-transform:uppercase;display:flex;align-items:center;gap:13px}
+.eyebrow:before{content:"";width:34px;height:1px;background:var(--red)}
+h1{font-family:"Barlow Condensed",Impact,sans-serif;font-size:clamp(100px,19vw,230px);line-height:.77;letter-spacing:4px;margin:35px 0 25px;font-weight:900;color:#eee8db;text-shadow:0 8px 45px #000}
+h1 span{display:block;color:var(--gold)}
+.tagline{font-size:clamp(12px,1.5vw,16px);letter-spacing:3px;line-height:2;color:#d4cec2}
+.description{max-width:480px;color:#a9aaa4;line-height:1.9;font-size:14px;margin:22px 0 34px}
+.actions{display:flex;gap:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:18px 25px;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;transition:.25s}
+.btn-gold{background:var(--gold);color:#111;box-shadow:0 8px 35px #c9a45b24}
+.btn-gold:hover{background:#e2c17c;transform:translateY(-3px)}
+.btn-ghost{border:1px solid #ffffff44;color:#eee}
+.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.status{margin-top:24px;color:#8f918c;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.status b{color:#d1b16e}
+.scroll{position:absolute;right:7%;bottom:55px;writing-mode:vertical-rl;font-size:9px;letter-spacing:4px;color:#999}
+section{padding:105px 10%;position:relative}
+.section-label{color:var(--gold);font-size:10px;letter-spacing:4px;text-transform:uppercase}
+h2{font-family:"Barlow Condensed";font-size:clamp(48px,8vw,88px);line-height:.95;text-transform:uppercase;margin:18px 0 25px}
+.intro{max-width:650px;color:#aaa69e;line-height:1.9;font-size:14px}
+.story{background:linear-gradient(180deg,#0b0e0e,#111313)}
+.story-grid{display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center}
+.story-art{min-height:360px;position:relative;border:1px solid var(--line);overflow:hidden;background:
+linear-gradient(180deg,transparent,#080909),
+repeating-linear-gradient(90deg,#182020 0 12%,#080c0d 12.3% 13%,#54372a 13.2% 25%,#101718 25.3% 26%),
+linear-gradient(#26302e,#070909)}
+.story-art:after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 25%,#e3c88a25 48%,transparent 62%);animation:search 7s infinite alternate}
+.art-caption{position:absolute;bottom:22px;left:24px;z-index:2;font-family:"Barlow Condensed";font-size:27px;letter-spacing:3px}
+.features{background:#090b0b}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:45px}
+.feature{padding:30px 26px;border:1px solid var(--line);background:linear-gradient(145deg,#151817,#0b0d0d);min-height:205px}
+.feature .number{font-family:"Barlow Condensed";font-size:42px;color:var(--red)}
+.feature h3{font-family:"Barlow Condensed";font-size:28px;letter-spacing:1px;margin:13px 0}
+.feature p{font-size:12px;line-height:1.8;color:#a6a39b}
+.download{background:radial-gradient(ellipse at 50% 100%,#49371e55,transparent 65%),#101313;text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.download h2{font-size:clamp(60px,10vw,112px)}
+.download .intro{margin:0 auto 30px}
+.download-meta{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin:27px 0;color:#a9a49a;font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.download-meta b{color:var(--gold)}
+.install{background:#090b0b}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:38px}
+.step{border-left:2px solid var(--gold);padding:8px 20px}
+.step strong{font-family:"Barlow Condensed";font-size:28px;color:var(--gold)}
+.step p{font-size:12px;color:#aaa;line-height:1.8}
+footer{padding:35px 10%;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#777;font-size:10px;letter-spacing:1px}
+footer b{color:var(--gold)}
+@media(max-width:750px){
+ nav{padding:0 5%;height:65px}.navlinks{display:none}
+ .hero{min-height:720px;padding:120px 7% 65px}
+ section{padding:75px 7%}.story-grid{grid-template-columns:1fr;gap:35px}
+ .story-art{min-height:260px}.cards,.steps{grid-template-columns:1fr}
+ .scroll{display:none}footer{padding:30px 7%}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="noise"></div>
+<nav>
+  <a class="brand" href="#">LANGAR</a>
+  <div class="navlinks">
+    <a href="#story">The Story</a><a href="#features">Experience</a>
+    <a href="#install">Installation</a>
+  </div>
+  <a class="nav-download" href="https://github.com/Gass-OS/LANGARE/releases/latest/download/LANGAR.apk">GET THE GAME ↗</a>
+</nav>
+
+<header class="hero">
+  <div class="port"></div><div class="mist"></div>
+  <div class="hero-content">
+    <div class="eyebrow">A survival horror experience</div>
+    <h1>LAN<span>GAR</span></h1>
+    <div class="tagline">SURVIVE THE NIGHT.<br>FIND THE VOICE. DISCOVER THE TRUTH.</div>
+    <p class="description">An abandoned container terminal. A storm that won't stop. Voices calling from somewhere in the darkness. You were sent to investigate. Now you have to find a way out.</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="https://github.com/Gass-OS/LANGARE/releases/latest/download/LANGAR.apk">↓ &nbsp; DOWNLOAD FOR ANDROID</a>
+      <a class="btn btn-ghost" href="#story">DISCOVER THE STORY</a>
+    </div>
+    <div class="status"> <b>●</b> ANDROID RELEASE &nbsp; / &nbsp; VERSION 1.0</div>
+  </div>
+  <div class="scroll">ENTER THE TERMINAL ↓</div>
+</header>
+
+<section class="story" id="story">
+ <div class="story-grid">
+  <div>
+   <div class="section-label">01 / The mission</div>
+   <h2>Somewhere<br>in the storm.</h2>
+   <p class="intro">Your friends leave you at an old port with a flashlight and a walkie-talkie. Their helicopter disappears into the rain. Then the radio comes alive. A man's voice. A woman's voice. Neither should be there.</p>
+   <p class="intro">Explore the terminal, follow the signals and uncover what happened. But stay alert. Something else is moving between the containers.</p>
+  </div>
+  <div class="story-art"><div class="art-caption">NO ONE IS COMING BACK.</div></div>
+ </div>
+</section>
+
+<section class="features" id="features">
+ <div class="section-label">02 / The experience</div>
+ <h2>Stay alive.</h2>
+ <p class="intro">The night is your enemy. Keep moving, watch the darkness and listen carefully. Every signal may bring you closer to the truth — or closer to danger.</p>
+ <div class="cards">
+  <article class="feature"><div class="number">01</div><h3>THE TERMINAL</h3><p>Explore a vast industrial port, dark container corridors and abandoned structures in a storm.</p></article>
+  <article class="feature"><div class="number">02</div><h3>THE HUNT</h3><p>Survive hostile creatures, dangerous dogs and the searching helicopter. Run. Hide. Escape.</p></article>
+  <article class="feature"><div class="number">03</div><h3>THE SIGNAL</h3><p>Follow mysterious radio voices and uncover the truth behind the abandoned terminal.</p></article>
+ </div>
+</section>
+
+<section class="download" id="download">
+ <div class="section-label">03 / Enter LANGAR</div>
+ <h2>THE NIGHT<br>IS WAITING.</h2>
+ <p class="intro">Download the standalone Android installer and enter the terminal. The storm has already begun.</p>
+ <a class="btn btn-gold" href="https://github.com/Gass-OS/LANGARE/releases/latest/download/LANGAR.apk">↓ &nbsp; DOWNLOAD LANGAR APK</a>
+ <div class="download-meta">
+  <span>PLATFORM &nbsp; <b>ANDROID</b></span>
+  <span>VERSION &nbsp; <b>1.0</b></span>
+  <span>FORMAT &nbsp; <b>APK</b></span>
+ </div>
+</section>
+
+<section class="install" id="install">
+ <div class="section-label">04 / Installation</div>
+ <h2>Three steps.<br>Then survive.</h2>
+ <div class="steps">
+  <div class="step"><strong>01 — DOWNLOAD</strong><p>Tap the download button and save LANGAR.apk to your Android device.</p></div>
+  <div class="step"><strong>02 — INSTALL</strong><p>Open the downloaded APK. If Android asks, allow installation from this source, then continue.</p></div>
+  <div class="step"><strong>03 — PLAY</strong><p>Launch LANGAR, put on your headphones and enter the abandoned terminal.</p></div>
+ </div>
+</section>
+
+<footer>
+ <div><b>LANGAR</b> &nbsp; SURVIVE THE NIGHT.</div>
+ <div>DEVELOPED BY <b>AYMEN GHARSALLI</b> · GASS-OS</div>
+ <div>© 2026 LANGAR</div>
+</footer>
+</body>
+</html>
